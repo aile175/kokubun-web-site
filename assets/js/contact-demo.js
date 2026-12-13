@@ -1,33 +1,41 @@
 (() => {
   'use strict';
-  const demos = {
-    equipment: { label: '設備会社', name: '澄川設備' },
-    'real-estate': { label: '不動産会社', name: '間と庭不動産' },
-    legal: { label: '行政書士事務所', name: '紙と道 行政書士事務所' },
-    tax: { label: '税理士事務所', name: '数と言 税理士事務所' }
-  };
-  const key = new URLSearchParams(window.location.search).get('demo');
-  if (!Object.prototype.hasOwnProperty.call(demos, key)) return;
-  const panel = document.getElementById('demoInquiry');
-  if (!panel) return;
-  const demo = demos[key];
-  const message = document.getElementById('demoInquiryMessage');
-  document.getElementById('demoInquiryTitle').textContent = `${demo.label}のデモをご覧になった方へ`;
-  message.textContent = `${demo.label}のデモ「${demo.name}」を見ました。\nこのデモを参考に、ホームページ制作について相談したいです。\n\n業種：\nいまの状況：\n相談したいこと：`;
-  document.getElementById('demoInquiryBack').href = `demos/${key}/`;
-  panel.hidden = false;
-  document.getElementById('copyDemoMessage').addEventListener('click', async () => {
-    const status = document.getElementById('demoInquiryStatus');
+
+  const draft = document.getElementById('draft');
+  const copy = document.getElementById('copy-message');
+  const status = document.querySelector('.copy-status');
+  const back = document.getElementById('demo-back');
+  const demos = new Map([
+    ['equipment', '澄川設備'],
+    ['real-estate', '間と庭不動産'],
+    ['legal', '紙と道 行政書士事務所'],
+    ['tax', '数と言 税理士事務所']
+  ]);
+  const demo = new URLSearchParams(location.search).get('demo');
+  if (demos.has(demo)) {
+    draft.value = '「' + demos.get(demo) + '」のデモを見ました。\nこのデモを参考に、ホームページ制作について相談したいです。\n\n業種：\n今の状況：\n相談したいこと：';
+    back.href = 'demos/' + demo + '/index.html';
+    back.hidden = false;
+  }
+  if (draft.value !== draft.defaultValue) {
+    document.getElementById('draft-title').textContent = 'ご希望に合わせた相談文';
+    document.querySelector('.contact-grid').classList.add('has-request');
+    draft.rows = draft.value.split('\n').length + 2;
+  }
+
+  copy.hidden = false;
+  draft.addEventListener('input', () => {
+    status.textContent = '';
+    copy.disabled = !draft.value.trim();
+  });
+  copy.addEventListener('click', async () => {
     try {
-      await navigator.clipboard.writeText(message.textContent);
-      status.textContent = '相談文をコピーしました。LINE・フォームに貼り付けて、分かる範囲でご記入ください。';
+      await navigator.clipboard.writeText(draft.value);
+      status.textContent = 'コピーしました。LINEまたはフォームに貼り付けてお送りください。';
     } catch {
-      const range = document.createRange();
-      range.selectNodeContents(message);
-      const selection = window.getSelection();
-      selection.removeAllRanges();
-      selection.addRange(range);
-      status.textContent = '相談文を選択しました。端末のコピー操作を使ってください。';
+      draft.focus();
+      draft.select();
+      status.textContent = '相談文を選択しました。端末のコピー操作をお使いください。';
     }
   });
 })();
