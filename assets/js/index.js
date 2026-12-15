@@ -104,6 +104,12 @@
   }
 
   if (estimate) {
+    // 業種別ページの「ほかの条件で制作費を試算する」から直接開けるようにする。
+    function showOptions() {
+      if (location.hash === '#options') estimate.closest('details').open = true;
+    }
+    showOptions();
+    window.addEventListener('hashchange', showOptions);
     const total = document.getElementById('estimate-total');
     const link = document.getElementById('estimate-link');
     estimate.querySelectorAll('[type=number]').forEach(field => { field.required = true; });
@@ -139,6 +145,8 @@
       draft.value = lines.join('\n') + '\n\n業種：\n今の状況：\n相談したいこと：';
     } else {
       const requests = new Map([
+        ['construction', '建設業のホームページ制作について相談したいです。\n\n主な工事と対応地域：\nサイトを見てほしい人：\n掲載したい施工事例：'],
+        ['professional', '士業のホームページ制作について相談したいです。\n\n事務所の業種：\n主な相談内容：\n相談前によく聞かれること：'],
         ['support', '受付スッキリ設計パックについて相談したいです。\n\n業種：\nよく届く質問：\n見直したい案内：'],
         ['update', 'スポット保守について相談したいです。\n\nサイトのURL：\n修正したい内容：'],
         ['diagnosis', 'HP・受付窓口の診断を希望します。\n\nサイトのURL：\n気になっていること：']

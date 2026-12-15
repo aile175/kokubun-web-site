@@ -8,7 +8,8 @@
 .hero-copy { position: relative; z-index: 1; }
 .hero .kicker { font-family: inherit; line-height: 1.65; font-size: clamp(.875rem, 1.16vw, 1.0625rem); letter-spacing: .068em; }
 .hero .kicker::before { height: 16px; }
-.hero h1 {
+.hero-phrase {
+  display: block;
   margin: 21px 0 26px -.042em;
   font-size: clamp(2.95rem, 4.95vw, 4.5rem);
   line-height: 1.34;
@@ -16,8 +17,8 @@
   font-weight: 800;
   white-space: nowrap;
 }
-.hero h1 span { display: inline-block; position: relative; color: var(--blue); }
-.hero h1 svg { position: absolute; width: 104%; max-width: none; height: .22em; left: -2%; bottom: -.005em; z-index: -1; fill: var(--sun); }
+.hero-phrase span { display: inline-block; position: relative; color: var(--blue); }
+.hero-phrase svg { position: absolute; width: 104%; max-width: none; height: .22em; left: -2%; bottom: -.005em; z-index: -1; fill: var(--sun); }
 .hero-text { font-size: clamp(1rem, 1.24vw, 1.125rem); letter-spacing: .04em; line-height: 1.95; text-indent: -.48em; color: var(--body); }
 .hero-text::first-line { color: var(--ink); }
 .hero-actions { display: flex; align-items: center; gap: 16px; margin-top: 37px; }
@@ -74,7 +75,7 @@
 }
 @media (min-width: 761px) and (max-width: 980px) {
   .hero-inner { grid-template-columns: 49% 51%; padding-block: 44px; }
-  .hero h1 { font-size: 5.08vw; margin-block: 16px 20px; }
+  .hero-phrase { font-size: 5.08vw; margin-block: 16px 20px; }
   .hero .kicker { font-size: 1.55vw; }
   .hero-text { font-size: 1.73vw; letter-spacing: .015em; }
   .hero-actions { margin-top: 24px; gap: 9px; }
@@ -92,7 +93,7 @@
   .hero-inner { display: flex; flex-direction: column; align-items: stretch; max-width: 530px; padding-block: clamp(32px,8.7vw,52px) 24px; }
   .hero .kicker { font-size: clamp(.73rem,3.26vw,.935rem); gap: 8px; letter-spacing: .055em; }
   .hero .kicker::before { height: 12px; }
-  .hero h1 { font-size: clamp(2rem,10.8vw,3.65rem); margin-block: 15px 18px; line-height: 1.36; }
+  .hero-phrase { font-size: clamp(2rem,10.8vw,3.65rem); margin-block: 15px 18px; line-height: 1.36; }
   .hero-text { font-size: clamp(.83rem,3.55vw,1.0625rem); line-height: 1.9; letter-spacing: .018em; }
   .hero-actions { margin-top: 24px; gap: 10px; display: grid; grid-template-columns: 1.23fr 1fr; }
   .hero-actions .button:not(.header-contact) { font-size: clamp(.765rem,3.3vw,1rem); padding: 12px 6px; min-height: 50px; gap: .5em; letter-spacing: 0; }
